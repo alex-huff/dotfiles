@@ -5,6 +5,9 @@
 B4{v>64} NOTES[1:]("{}"->[-]ASPN) -> wl-paste -n > ~/.config/midi-macros/clipboards/{} && echo Saving clipboard to file: {}
 B4{v<=64} NOTES[1:]("{}"->[-]ASPN) -> wl-copy < ~/.config/midi-macros/clipboards/{} && echo Yanking file: {} to clipboard
 
+# toggle fullscreen while compositor's keybinds are inhibited
+C3+D3 -> swaymsg fullscreen toggle
+
 # mute mic with pedal
 MIDI{STATUS==cc}{CC_FUNCTION==sustain}("{}"->f"{CC_VALUE >= 64}") [BLOCK|DEBOUNCE]-> pactl set-source-mute $MICROPHONE_SOURCE {} && speak-it <<< "muted {}"
 
