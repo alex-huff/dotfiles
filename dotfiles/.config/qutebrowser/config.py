@@ -53,7 +53,7 @@ if os.name == "nt":
     editor_command = ["wsl", "--exec", "sh",
                       "-c", editor_script, "_", "{file}"]
 else:
-    editor_command = ["footclient", "--app-id=foot-dialogue",
+    editor_command = ["kitty", "--single-instance", "--app-id=kitty-dialogue",
                       "vim", "-c", "normal {line}G{column}|zz", "{file}"]
 c.editor.command = editor_command
 
